@@ -23,9 +23,9 @@ ping        0% packet loss, sent 5, recv 5, avg round-trip 19 ms
 malicious   0% (0/6) ✅
 ```
 
-## Find out who is interacting with your system
+## Read from standard input (stdin)
 
-Parse IP addresses from logs and check them:
+To find out who is interacting with your system parse IP addresses from logs and check them:
 
 ```
 $ sudo journalctl --since today | \
@@ -57,7 +57,9 @@ ping        100% packet loss, sent 5, recv 0, avg round-trip 0 ms
 malicious   0% (0/6) ✅
 ```
 
-## Find malicious IP addresses
+## Use JSON output
+
+Find malicious IP addresses
 
 ```
 threshold=2 # number of checks that need to think the IP address is malicious
