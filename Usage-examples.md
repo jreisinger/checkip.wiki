@@ -8,7 +8,7 @@ perl -wlne '/((?:\d{1,3}\.){3}\d{1,3})/ && print $1' | sort | uniq > /tmp/ips.tx
 
 Check the parsed IP addresses:
 ```
-for ip in $(cat /tmp/ips.txt); do echo --- $ip ---; checkip $ip 2> /dev/null; done
+for ip in $(cat /tmp/ips.txt); do echo --- $ip ---; checkip $ip; done
 ```
 
 Sample output:
@@ -38,7 +38,7 @@ malicious   67% (4/6) 🚫
 ```
 threshold=2 # number of checks that need to think the IP address is malicious
 for ip in $(cat /tmp/ips.txt); do 
-    n=$(checkip -j $ip 2> /dev/null | jq '.checks[] | select((.type==1 or .type==2) and .malicious==true) | .name' | wc -l)
+    n=$(checkip -j $ip | jq '.checks[] | select((.type==1 or .type==2) and .malicious==true) | .name' | wc -l)
     [[ $n -gt $threshold ]] && echo $ip
 done
 ```
