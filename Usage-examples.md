@@ -25,11 +25,11 @@ iptoasn.com PACKETEXCHANGE
 ping        0% packet loss, sent 5, recv 5, avg round-trip 30 ms
 malicious   17% (1/6) 🤏
 --- 142.4.5.35 ---
+cert        TLS 1.3, 2021/10/11, bestlifenlp.com, mail.bestlifenlp.com, www.bestlifenlp.com
 db-ip.com   Provo (East Bay), United States
 dns name    142-4-5-35.unifiedlayer.com
 iptoasn.com UNIFIEDLAYER-AS-1
-ping        0% packet loss, sent 5, recv 5, avg round-trip 155 ms
-tls         TLS 1.3, bestlifenlp.com, mail.bestlifenlp.com, www.bestlifenlp.com
+ping        0% packet loss, sent 5, recv 5, avg round-trip 157 ms
 malicious   67% (4/6) 🚫
 ```
 
