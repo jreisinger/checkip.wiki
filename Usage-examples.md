@@ -32,3 +32,12 @@ ping        0% packet loss, sent 5, recv 5, avg round-trip 155 ms
 tls         TLS 1.3, bestlifenlp.com, mail.bestlifenlp.com, www.bestlifenlp.com
 malicious   67% (4/6) 🚫
 ```
+
+## Find malicious IP addresses
+
+```
+for ip in $(cat /tmp/ips.txt); do 
+    n=$(checkip -j $ip | jq '.checks[] | select((.type==1 or .type==2) and .malicious==true) | .name' | wc -l)
+    [[ $n -gt 3 ]] && echo $ip
+done
+```
