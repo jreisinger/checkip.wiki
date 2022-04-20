@@ -1,6 +1,7 @@
 ## Find out who is interacting with your system
 
 Parse IP addresses from logs and check them:
+
 ```
 sudo journalctl --since today | \
 perl -wlne '/((?:\d{1,3}\.){3}\d{1,3})/ && print $1' | sort | uniq | \
@@ -8,6 +9,7 @@ checkip
 ```
 
 Sample output:
+
 ```
 --- 165.231.133.62 ---
 db-ip.com   Stockholm, Sweden
