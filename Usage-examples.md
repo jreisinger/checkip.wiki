@@ -16,7 +16,7 @@ checkip
 
 ## Use JSON output
 
-Find suspicious IP addresses:
+Find suspicious Russian IP addresses:
 
 ```
 head /tmp/ips.txt | \
