@@ -1,9 +1,34 @@
+## Check multiple IP addresses
+
+```
+checkip $(dig +short eset.sk)
+```
+
+Output:
+
+```
+--- 91.228.167.128 ---
+cert        TLS 1.3, 2023/01/02, www.eset.com, eset.com
+db-ip.com   Petržalka, Slovakia
+dns name    h3-webredir02-v.eset.com
+iptoasn.com ESET-AS
+ping        0% packet loss, sent 5, recv 5, avg round-trip 14 ms
+malicious   0% (0/6) ✅
+--- 91.228.166.47 ---
+cert        TLS 1.3, 2023/01/02, www.eset.com, eset.com
+db-ip.com   Petržalka, Slovakia
+dns name    skh1-webredir01-v.eset.com
+iptoasn.com ESET-AS
+ping        0% packet loss, sent 5, recv 5, avg round-trip 19 ms
+malicious   0% (0/6) ✅
+```
+
 ## Find out who is interacting with your system
 
 Parse IP addresses from logs and check them:
 
 ```
-sudo journalctl --since today | \
+$ sudo journalctl --since today | \
 perl -wlne '/((?:\d{1,3}\.){3}\d{1,3})/ && print $1' | sort | uniq | \
 checkip
 ```
