@@ -36,8 +36,9 @@ malicious   67% (4/6) 🚫
 ## Find malicious IP addresses
 
 ```
+threshold=2 # number of checks that need to think the IP address is malicious
 for ip in $(cat /tmp/ips.txt); do 
-    n=$(checkip -j $ip | jq '.checks[] | select((.type==1 or .type==2) and .malicious==true) | .name' | wc -l)
-    [[ $n -gt 3 ]] && echo $ip
+    n=$(checkip -j $ip 2> /dev/null | jq '.checks[] | select((.type==1 or .type==2) and .malicious==true) | .name' | wc -l)
+    [[ $n -gt $threshold ]] && echo $ip
 done
 ```
