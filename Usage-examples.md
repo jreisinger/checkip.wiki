@@ -1,12 +1,14 @@
 ## Check multiple IP addresses
 
+Resolve hostname to IP addresses and check them:
+
 ```
 checkip $(dig +short eset.sk)
 ```
 
 ## Read from stdin
 
-To find out who is interacting with your system parse IP addresses from logs and check them:
+To find out who interacts with your system parse IP addresses from logs and check them:
 
 ```
 sudo journalctl --since today | \
