@@ -59,12 +59,8 @@ malicious   0% (0/6) ✅
 
 ## Use JSON output
 
-Find malicious IP addresses
+Find suspicious IP addresses
 
 ```
-threshold=2 # number of checks that need to think the IP address is malicious
-for ip in $(cat /tmp/ips.txt); do 
-    n=$(checkip -j $ip | jq '.checks[] | select((.type==1 or .type==2) and .malicious==true) | .name' | wc -l)
-    [[ $n -gt $threshold ]] && echo $ip
-done
+head /tmp/ips.txt | checkip -j | jq -r 'select(.malicious_prob > 0.15) | .ipaddr'
 ```
