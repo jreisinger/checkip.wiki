@@ -1,6 +1,6 @@
-## Find out from your server logs who is interacting with your system
+## Find out who is interacting with your system
 
-Parse IP addresses from logs:
+Parse IP addresses from your system logs:
 ```
 sudo journalctl --since today | \
 perl -wlne '/((?:\d{1,3}\.){3}\d{1,3})/ && print $1' | sort | uniq > /tmp/ips.txt
