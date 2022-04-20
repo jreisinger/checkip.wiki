@@ -23,7 +23,7 @@ ping        0% packet loss, sent 5, recv 5, avg round-trip 19 ms
 malicious   0% (0/6) ✅
 ```
 
-## Read from standard input (stdin)
+## Read from stdin
 
 To find out who is interacting with your system parse IP addresses from logs and check them:
 
