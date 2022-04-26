@@ -56,7 +56,7 @@ checkip -j 2> /dev/null | \
 jq -r '.ipaddr as $ip | .malicious_prob as $prob | .checks[] | select (.name == "db-ip.com" and .info.iso_code == "RU" and $prob > 0.15) | $ip'
 ```
 
-## Interesting checkip results
+## Interesting IP addresses
 
 Batman :-)
 
