@@ -8,10 +8,10 @@ checkip $(dig +short eset.sk)
 
 ## Read from stdin
 
-Generate 10 random IP addresses and check them with all we have:
+Generate 10 random IP addresses and check them:
 
 ```
-./randip 10 | checkip -a
+./randip 10 | checkip -a                    # all available checks
 ./randip 10 | checkip -a -c 10              # faster
 ./randip 10 | checkip -a -c 10 2> /dev/null # ignore errors
 ```
