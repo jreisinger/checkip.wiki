@@ -43,6 +43,9 @@ jq -r '.ipaddr as $ip | .malicious_prob as $prob | .checks[] | select (.name == 
 ## Interesting IP addresses
 
 ```
-37.155.130.44 # Batman :-), according to maxmind.com
-210.236.71.16 # bad TLS cert
+37.155.130.44   # Batman :-), according to maxmind.com
+210.236.71.16   # bad TLS cert, many open ports
+40.115.187.98   # 50% malicious, M$
+92.118.161.1    # 60% malicious
+192.241.221.130 # 70% malicious
 ```
