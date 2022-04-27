@@ -6,7 +6,7 @@ Resolve hostname to IP addresses and check them:
 checkip $(dig +short eset.sk)
 ```
 
-## Read from stdin
+## Read from stdin and use flags
 
 Generate 10 random IP addresses and check them:
 
