@@ -6,6 +6,8 @@ Resolve hostname to IP addresses and check them:
 checkip $(dig +short eset.sk)
 ```
 
+## Read from stdin
+
 Generate 10 random IP addresses and check them with all we have:
 
 ```
@@ -13,8 +15,6 @@ Generate 10 random IP addresses and check them with all we have:
 ./randip 10 | checkip -a -c 10              # faster
 ./randip 10 | checkip -a -c 10 2> /dev/null # ignore errors
 ```
-
-## Read from stdin
 
 To find out who interacts with your system parse IP addresses from logs and check them:
 
