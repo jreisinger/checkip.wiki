@@ -48,8 +48,7 @@ Generate 10 random IP addresses and check them:
 
 ```
 ./randip 10 | checkip -a                    # all available checks
-./randip 10 | checkip -a -c 10              # faster
-./randip 10 | checkip -a -c 10 2> /dev/null # ignore errors
+./randip 10 | checkip -a -c 10 2> /dev/null # run faster and ignore errors
 ```
 
 Find out who interacts with your Linux system:
