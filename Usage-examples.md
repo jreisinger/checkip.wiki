@@ -22,13 +22,14 @@ Generate random IP addresses and see which are Russians or Chinese:
 
 ```
 ./randip 30 | checkip -j 2> /dev/null | \
-jq -r '.ipaddr as $ip | .malicious_prob as $prob | .checks[] | select (.name == "db-ip.com" and (.info.iso_code == "RU" or .info.iso_code == "CN")) | $ip'
+jq -r '.ipaddr as $ip | .checks[] | select (.name == "db-ip.com" and (.info.iso_code == "RU" or .info.iso_code == "CN")) | $ip'
 ```
 
 Find out who interacts with your Linux system:
 
 ```
 sudo journalctl --since today | \
-perl -wlne '/((?:\d{1,3}\.){3}\d{1,3})/ && print $1' | sort | uniq | \
-checkip 2> /dev/null
+perl -wlne '/((?:\d{1,3}\.){3}\d{1,3})/ && print $1' | sort | uniq > /tmp/ips.txt
+
+cat /tmp/ips.txt | checkip 2> /dev/null
 ```
