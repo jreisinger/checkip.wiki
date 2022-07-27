@@ -1,4 +1,4 @@
-Check multiple IP addresses coming from stdin:
+Check multiple IP addresses coming from STDIN:
 
 ```
 dig +short eset.sk | checkip
@@ -11,7 +11,13 @@ checkip -j 91.228.166.47 | \
 jq -r '.checks[] | select(.type==1 or .type==2) | "\(.malicious) \(.name)"'
 ```
 
-Generate random IP addresses and see if they are considered malicious by any of the available checks:
+Generate random IP address every 2 seconds and check it (hit Ctrl-C to stop):
+
+```
+while true; do ./randip; sleep 2; done | checkip 2> /dev/null
+```
+
+Generate random IP addresses and see their probability of being malicious:
 
 ```
 ./randip 30 | checkip -a -c 10 -j 2> /dev/null | \
@@ -21,11 +27,17 @@ jq -r '"\(.malicious_prob) \(.ipaddr)"'
 Generate random IP addresses and see which are Russians or Chinese:
 
 ```
-./randip 30 | checkip -c 10 -j 2> /dev/null | \
+./randip 100 | checkip -c 20 -j 2> /dev/null | \
 jq -r '.ipaddr as $ip | .checks[] | select (.name == "db-ip.com" and (.info.iso_code == "RU" or .info.iso_code == "CN")) | $ip'
 ```
 
 Find out who interacts with your Linux system:
+
+```
+sudo journalctl --since today | \
+perl -wlne '/((?:\d{1,3}\.){3}\d{1,3})/ && print $1' | \
+checkip 2> /dev/null
+```
 
 ```
 sudo journalctl --since today | \
