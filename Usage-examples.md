@@ -4,17 +4,17 @@ Check multiple IP addresses coming from STDIN:
 dig +short eset.sk | checkip
 ```
 
+Continuously generate random IP addresses and check them (hit Ctrl-C to stop):
+
+```
+while true; do ./randip; sleep 2; done | checkip 2> /dev/null
+```
+
 Select only Sec (1) and InfoSec (2) check [type](https://pkg.go.dev/github.com/jreisinger/checkip#Type) and output JSON showing which [check](https://pkg.go.dev/github.com/jreisinger/checkip/check) considers the IP address to be malicious:
 
 ```
 checkip -j 91.228.166.47 | \
 jq -r '.checks[] | select(.type==1 or .type==2) | "\(.malicious) \(.name)"'
-```
-
-Continuously generate random IP addresses and check them (hit Ctrl-C to stop):
-
-```
-while true; do ./randip; sleep 2; done | checkip 2> /dev/null
 ```
 
 Generate random IP addresses and see their probability of being malicious:
