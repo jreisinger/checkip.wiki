@@ -24,7 +24,7 @@ Generate random IP addresses and see their probability of being malicious:
 jq -r '"\(.malicious_prob) \(.ipaddr)"'
 ```
 
-Generate random IP addresses and see which are Russians or Chinese:
+Generate random IP addresses and select Russians or Chinese:
 
 ```
 ./randip 100 | checkip -c 20 -j 2> /dev/null | \
