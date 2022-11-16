@@ -17,13 +17,6 @@ checkip -j 91.228.166.47 | \
 jq -r '.checks[] | select(.type > 0) | "\(.malicious) \(.name)"'
 ```
 
-Select only checks that consider the IP address malicious:
-
-```
-checkip -j 34.250.182.30 | \
-jq '.checks[] | select(.type > 0 and .malicious == true)'
-```
-
 Generate random IP addresses and see their probability of being malicious:
 
 ```
