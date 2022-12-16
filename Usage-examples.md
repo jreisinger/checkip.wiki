@@ -4,7 +4,7 @@ Check multiple IP addresses coming from STDIN:
 dig +short eset.sk | checkip
 ```
 
-Continuously generate random IP addresses and check them (hit Ctrl-C to stop):
+Continuously generate [random IP addresses](https://github.com/jreisinger/checkip/blob/master/randip) and check them (hit Ctrl-C to stop):
 
 ```
 while true; do ./randip; sleep 2; done | checkip 2> /dev/null
