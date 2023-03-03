@@ -45,3 +45,13 @@ perl -wlne '/((?:\d{1,3}\.){3}\d{1,3})/ && print $1' | sort | uniq > /tmp/ips.tx
 
 cat /tmp/ips.txt | checkip 2> /dev/null
 ```
+
+Get CVEs per [IP address](https://sysdig.com/blog/cloud-breach-terraform-data-theft):
+
+```
+echo '80[.]239[.]140[.]66, 45[.]9[.]148[.]221, 45[.]9[.]148[.]121, 45[.]9[.]249[.]58' | perl -wpe 's/[[\],]//g' | perl -wpe 's/ /\n/g' | \
+checkip -a -j 2>/dev/null | jq -r '.ipaddr as $ip | .checks[] | select(.name=="shodan.io") | "\($ip) \(.info.vulns[])"'
+45.9.148.121 CVE-2022-37436
+45.9.148.121 CVE-2022-36760
+45.9.148.121 CVE-2006-20001
+```
