@@ -31,6 +31,14 @@ Generate random IP addresses and select Russians or Chinese:
 jq -r '.ipaddr as $ip | .checks[] | select (.name == "db-ip.com" and (.info.iso_code == "RU" or .info.iso_code == "CN")) | $ip'
 ```
 
+Find out who is trying to SSH into your Linux system:
+
+```
+sudo journalctl --unit ssh --since "1 hour ago" | \
+grep 'Bye Bye' | perl -wlne '/from ([\d\.]+)/ && print $1' | sort | uniq | \
+checkip 2> /dev/null
+```
+
 Find out who interacts with your Linux system:
 
 ```
