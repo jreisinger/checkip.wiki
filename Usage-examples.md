@@ -15,7 +15,7 @@ checkip -j 2>/dev/null | \
 jq -r '.ipaddr as $ip | .checks[] | select(.name=="shodan.io") | "\($ip) \(.info.vulns[])"'
 ```
 
-# JSON output
+# Work with JSON output
 
 From JSON output, select only Sec (1) and InfoSec (2) check [type](https://pkg.go.dev/github.com/jreisinger/checkip#Type) and show which [check](https://pkg.go.dev/github.com/jreisinger/checkip/check) considers the IP address to be malicious:
 
@@ -24,7 +24,7 @@ checkip -j 91.228.166.47 | \
 jq -r '.checks[] | select(.type > 0) | "\(.malicious) \(.name)"'
 ```
 
-# Parsing logs for IP addresses
+# Parse IP addresses from logs
 
 Find out who is trying to SSH into your Linux system:
 
