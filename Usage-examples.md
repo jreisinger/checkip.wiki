@@ -11,6 +11,8 @@ checkip -j 91.228.166.47 | \
 jq -r '.checks[] | select(.type > 0) | "\(.malicious) \(.name)"'
 ```
 
+# Parsing logs
+
 Find out who is trying to SSH into your Linux system:
 
 ```
