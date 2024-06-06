@@ -6,7 +6,7 @@ Check multiple IP addresses coming from STDIN:
 dig +short eset.sk | checkip
 ```
 
-Get CVEs per [IP address](https://sysdig.com/blog/cloud-breach-terraform-data-theft):
+Get CVEs per IP address (these are from an [attack](https://sysdig.com/blog/cloud-breach-terraform-data-theft)):
 
 ```
 echo '80[.]239[.]140[.]66, 45[.]9[.]148[.]221, 45[.]9[.]148[.]121, 45[.]9[.]249[.]58' | \
